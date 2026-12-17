@@ -5,11 +5,14 @@ package XO;
 import java.util.List;
 import java.util.Random;
 
+// שחקן עצמאי הממתין 500ms בכל איטרציה ובוחר תא פנוי אקראי בתורו
 public class SelfPlayer extends Player {
-    private Random random = new Random();
+    
+    private final Random random;
 
     public SelfPlayer(Mark mark, Game game) {
         super(mark, game);
+        this.random = new Random();
     }
 
     @Override
@@ -18,6 +21,7 @@ public class SelfPlayer extends Player {
             try {
                 Thread.sleep(500);
             } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
                 break;
             }
             synchronized (game) {
@@ -29,8 +33,12 @@ public class SelfPlayer extends Player {
                     break;
                 }
                 if (game.getTurn() == mark) {
-                    List<Cell> free = game.getFreeCells();
-                    Cell chosen = free.get(random.nextInt(free.size()));
+                    List<Cell> freeCells = game.getFreeCells();
+                    if (freeCells.isEmpty()) {
+                        System.out.println("Board is full");
+                        break;
+                    }
+                    Cell chosen = freeCells.get(random.nextInt(freeCells.size()));
                     game.makeMove(chosen.getRow(), chosen.getCol(), mark);
                 }
             }
