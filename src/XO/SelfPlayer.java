@@ -7,7 +7,7 @@ import java.util.Random;
 
 // שחקן עצמאי הממתין 500ms בכל איטרציה ובוחר תא פנוי אקראי בתורו
 public class SelfPlayer extends Player {
-    
+
     private final Random random;
 
     public SelfPlayer(Mark mark, Game game) {
