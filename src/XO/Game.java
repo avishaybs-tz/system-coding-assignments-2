@@ -5,16 +5,22 @@ package XO;
 import java.util.ArrayList;
 import java.util.List;
 
+// מחלקה אבסטרקטית המנהלת לוח 5x5, תורים, בדיקת ניצחון ב-4 רצופים והדפסת מצב המשחק
 public abstract class Game {
-    protected Mark[][] gameBoard = new Mark[5][5];
-    protected Mark turn = Mark.X;
-    protected boolean gameOver = false;
-    protected Mark winner = null;
+    protected Mark[][] gameBoard;
+    protected Mark turn;
+    protected boolean gameOver;
+    protected Mark winner;
 
+    // מאתחלת לוח 5x5 ריק ותור ראשון של X
     public Game() {
+        this.gameBoard = new Mark[5][5];
+        this.turn = Mark.X;
+        this.gameOver = false;
+        this.winner = null;
         for (int r = 0; r < 5; r++) {
             for (int c = 0; c < 5; c++) {
-                gameBoard[r][c] = Mark.EMPTY;
+                this.gameBoard[r][c] = Mark.EMPTY;
             }
         }
     }
@@ -43,6 +49,7 @@ public abstract class Game {
         return winner;
     }
 
+    // מחזירה רשימה של כל התאים הפנויים בלוח
     public synchronized List<Cell> getFreeCells() {
         List<Cell> free = new ArrayList<>();
         for (int r = 0; r < 5; r++) {
@@ -55,15 +62,17 @@ public abstract class Game {
         return free;
     }
 
+    // בודקת אם לא נותרו תאים פנויים בלוח
     public synchronized boolean isBoardFull() {
         return getFreeCells().isEmpty();
     }
 
+    // מבצעת מהלך בטוח מבחינת תהליכונים, בודק ניצחון או לוח מלא ומחליף תור
     public synchronized boolean makeMove(int row, int col, Mark mark) {
         if (gameOver) {
             return false;
         }
-        if (getFreeCells().isEmpty()) {
+        if (isBoardFull()) {
             System.out.println("Board is full");
             gameOver = true;
             return false;
@@ -79,7 +88,7 @@ public abstract class Game {
             System.out.println("Player " + mark + " wins!");
             return true;
         }
-        if (getFreeCells().isEmpty()) {
+        if (isBoardFull()) {
             System.out.println("Board is full");
             gameOver = true;
             return true;
@@ -88,15 +97,16 @@ public abstract class Game {
         return true;
     }
 
+    // בודק רצף של 4 סימנים זהים בשורה, בעמודה או באלכסון
     public boolean checkWin(Mark mark) {
-        int[][] dirs = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
+        int[][] directions = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
         for (int r = 0; r < 5; r++) {
             for (int c = 0; c < 5; c++) {
-                for (int[] d : dirs) {
+                for (int[] dir : directions) {
                     int count = 0;
-                    for (int k = 0; k < 4; k++) {
-                        int nr = r + d[0] * k;
-                        int nc = c + d[1] * k;
+                    for (int step = 0; step < 4; step++) {
+                        int nr = r + dir[0] * step;
+                        int nc = c + dir[1] * step;
                         if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5 && gameBoard[nr][nc] == mark) {
                             count++;
                         } else {
@@ -112,11 +122,17 @@ public abstract class Game {
         return false;
     }
 
+    // מדפיס את הלוח הנוכחי של המשחק
     public synchronized void printBoard() {
         for (int r = 0; r < 5; r++) {
             for (int c = 0; c < 5; c++) {
-                char ch = gameBoard[r][c] == Mark.EMPTY ? '.' : (gameBoard[r][c] == Mark.X ? 'X' : 'O');
-                System.out.print(ch + " ");
+                char symbol = '.';
+                if (gameBoard[r][c] == Mark.X) {
+                    symbol = 'X';
+                } else if (gameBoard[r][c] == Mark.O) {
+                    symbol = 'O';
+                }
+                System.out.print(symbol + " ");
             }
             System.out.println();
         }
