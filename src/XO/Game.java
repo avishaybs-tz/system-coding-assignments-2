@@ -35,6 +35,14 @@ public abstract class Game {
         this.turn = turn;
     }
 
+    public synchronized boolean isGameOver() {
+        return gameOver;
+    }
+
+    public synchronized Mark getWinner() {
+        return winner;
+    }
+
     public synchronized List<Cell> getFreeCells() {
         List<Cell> free = new ArrayList<>();
         for (int r = 0; r < 5; r++) {
@@ -47,7 +55,7 @@ public abstract class Game {
         return free;
     }
 
-    public boolean isBoardFull() {
+    public synchronized boolean isBoardFull() {
         return getFreeCells().isEmpty();
     }
 
@@ -85,4 +93,6 @@ public abstract class Game {
         }
         System.out.println();
     }
+
+    public abstract void startGame();
 }
