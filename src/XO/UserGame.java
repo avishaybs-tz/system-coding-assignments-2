@@ -4,8 +4,9 @@ package XO;
 
 import java.util.Scanner;
 
+// משחק משולב של שחקן עצמאי מול שחקן המנוהל על ידי המשתמש
 public class UserGame extends Game {
-    private Scanner scanner;
+    private final Scanner scanner;
 
     public UserGame(Scanner scanner) {
         this.scanner = scanner;
@@ -13,17 +14,19 @@ public class UserGame extends Game {
 
     @Override
     public void startGame() {
-        Player p1 = new SelfPlayer(Mark.X, this);
-        Player p2 = new UserPlayer(Mark.O, this, scanner);
-        Thread t1 = new Thread(p1);
-        Thread t2 = new Thread(p2);
-        t1.start();
-        t2.start();
+        Player playerX = new SelfPlayer(Mark.X, this);
+        Player playerO = new UserPlayer(Mark.O, this, scanner);
+        Thread threadX = new Thread(playerX);
+        Thread threadO = new Thread(playerO);
+
+        threadX.start();
+        threadO.start();
+
         try {
-            t1.join();
-            t2.join();
+            threadX.join();
+            threadO.join();
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Thread.currentThread().interrupt();
         }
     }
 }
