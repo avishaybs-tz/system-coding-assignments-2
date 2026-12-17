@@ -4,15 +4,23 @@ package XO;
 
 import java.util.Scanner;
 
+// מחלקה ראשית הבוחרת מצב משחק, מריצה אותו ומדפיסה את המנצח
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Choose game mode: 1 - Two self players, 2 - Self player vs User");
-        int choice = sc.nextInt();
-        Game game = (choice == 2) ? new UserGame(sc) : new SelfGame();
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Select game mode:");
+        System.out.println("1 - Two autonomous players (Self vs Self)");
+        System.out.println("2 - Autonomous player vs User (Self vs User)");
+
+        int choice = scanner.hasNextInt() ? scanner.nextInt() : 1;
+        Game game = (choice == 2) ? new UserGame(scanner) : new SelfGame();
+
         game.startGame();
+
         if (game.getWinner() != null) {
-            System.out.println("Winner is: " + game.getWinner());
+            System.out.println("Winner: " + game.getWinner());
+        } else {
+            System.out.println("Game ended with no winner.");
         }
     }
 }
