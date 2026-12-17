@@ -1,6 +1,7 @@
 //Matan Elhayani id:322856501
 //avishai Benshushan id:207993437
 package XO;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,15 +27,15 @@ public abstract class Game {
         this.gameBoard = gameBoard;
     }
 
-    public Mark getTurn() {
+    public synchronized Mark getTurn() {
         return turn;
     }
 
-    public void setTurn(Mark turn) {
+    public synchronized void setTurn(Mark turn) {
         this.turn = turn;
     }
 
-    public List<Cell> getFreeCells() {
+    public synchronized List<Cell> getFreeCells() {
         List<Cell> free = new ArrayList<>();
         for (int r = 0; r < 5; r++) {
             for (int c = 0; c < 5; c++) {
@@ -46,7 +47,35 @@ public abstract class Game {
         return free;
     }
 
-    public void printBoard() {
+    public boolean isBoardFull() {
+        return getFreeCells().isEmpty();
+    }
+
+    public boolean checkWin(Mark mark) {
+        int[][] dirs = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
+        for (int r = 0; r < 5; r++) {
+            for (int c = 0; c < 5; c++) {
+                for (int[] d : dirs) {
+                    int count = 0;
+                    for (int k = 0; k < 4; k++) {
+                        int nr = r + d[0] * k;
+                        int nc = c + d[1] * k;
+                        if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5 && gameBoard[nr][nc] == mark) {
+                            count++;
+                        } else {
+                            break;
+                        }
+                    }
+                    if (count == 4) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public synchronized void printBoard() {
         for (int r = 0; r < 5; r++) {
             for (int c = 0; c < 5; c++) {
                 char ch = gameBoard[r][c] == Mark.EMPTY ? '.' : (gameBoard[r][c] == Mark.X ? 'X' : 'O');
