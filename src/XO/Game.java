@@ -1,13 +1,14 @@
 //Matan Elhayani id:322856501
 //avishai Benshushan id:207993437
 package XO;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Game {
     protected Mark[][] gameBoard = new Mark[5][5];
     protected Mark turn = Mark.X;
+    protected boolean gameOver = false;
+    protected Mark winner = null;
 
     public Game() {
         for (int r = 0; r < 5; r++) {
@@ -17,8 +18,20 @@ public abstract class Game {
         }
     }
 
+    public Mark[][] getGameBoard() {
+        return gameBoard;
+    }
+
+    public void setGameBoard(Mark[][] gameBoard) {
+        this.gameBoard = gameBoard;
+    }
+
     public Mark getTurn() {
         return turn;
+    }
+
+    public void setTurn(Mark turn) {
+        this.turn = turn;
     }
 
     public List<Cell> getFreeCells() {
@@ -41,5 +54,6 @@ public abstract class Game {
             }
             System.out.println();
         }
+        System.out.println();
     }
 }
