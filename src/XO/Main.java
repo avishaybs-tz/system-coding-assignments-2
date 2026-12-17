@@ -4,7 +4,7 @@ package XO;
 
 import java.util.Scanner;
 
-// מחלקה ראשית הבוחרת מצב משחק, מריצה אותו ומדפיסה את המנצח
+// מחלקה ראשית הבוחרת מצב משחק, ומריצה אותו ומדפיסה את המנצח
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
