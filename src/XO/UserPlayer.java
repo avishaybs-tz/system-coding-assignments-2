@@ -4,8 +4,9 @@ package XO;
 
 import java.util.Scanner;
 
+// שחקן המנוהל על ידי המשתמש וקורא קואורדינטות לתא פנוי בתורו
 public class UserPlayer extends Player {
-    private Scanner scanner;
+    private final Scanner scanner;
 
     public UserPlayer(Mark mark, Game game, Scanner scanner) {
         super(mark, game);
@@ -17,23 +18,22 @@ public class UserPlayer extends Player {
         while (!game.isGameOver()) {
             if (game.isBoardFull()) {
                 System.out.println("Board is full");
-
-
                 break;
             }
             if (game.getTurn() == mark) {
                 System.out.print("Enter row and col (0-4) for " + mark + ": ");
                 if (scanner.hasNextInt()) {
-                    int r = scanner.nextInt();
-                    int c = scanner.nextInt();
-                    if (!game.makeMove(r, c, mark) && !game.isGameOver() && !game.isBoardFull()) {
-                        System.out.println("Invalid move, try again.");
+                    int row = scanner.nextInt();
+                    int col = scanner.nextInt();
+                    if (!game.makeMove(row, col, mark) && !game.isGameOver() && !game.isBoardFull()) {
+                        System.out.println("Invalid cell or already occupied, try again.");
                     }
                 }
             }
             try {
                 Thread.sleep(100);
             } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
                 break;
             }
         }
