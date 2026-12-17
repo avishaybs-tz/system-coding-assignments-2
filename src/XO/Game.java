@@ -59,6 +59,35 @@ public abstract class Game {
         return getFreeCells().isEmpty();
     }
 
+    public synchronized boolean makeMove(int row, int col, Mark mark) {
+        if (gameOver) {
+            return false;
+        }
+        if (getFreeCells().isEmpty()) {
+            System.out.println("Board is full");
+            gameOver = true;
+            return false;
+        }
+        if (row < 0 || row >= 5 || col < 0 || col >= 5 || gameBoard[row][col] != Mark.EMPTY) {
+            return false;
+        }
+        gameBoard[row][col] = mark;
+        printBoard();
+        if (checkWin(mark)) {
+            winner = mark;
+            gameOver = true;
+            System.out.println("Player " + mark + " wins!");
+            return true;
+        }
+        if (getFreeCells().isEmpty()) {
+            System.out.println("Board is full");
+            gameOver = true;
+            return true;
+        }
+        turn = (turn == Mark.X) ? Mark.O : Mark.X;
+        return true;
+    }
+
     public boolean checkWin(Mark mark) {
         int[][] dirs = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
         for (int r = 0; r < 5; r++) {
@@ -96,3 +125,4 @@ public abstract class Game {
 
     public abstract void startGame();
 }
+
